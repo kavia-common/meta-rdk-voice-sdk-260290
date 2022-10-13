@@ -16,7 +16,7 @@ FILES_${PN}_append = " ${includedir}/xr_fdc.h"
 
 XLOG_MODULE_NAME="XRFDC"
 
-DEPENDS = ""
+DEPENDS = " libbsd "
 
 INHERIT_BREAKPAD_WRAPPER := "${@bb.utils.contains('BBLAYERS', '${RDKROOT}/meta-rdk', 'breakpad-wrapper', '',d)}"
 
