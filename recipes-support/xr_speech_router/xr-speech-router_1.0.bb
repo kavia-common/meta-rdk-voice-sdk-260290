@@ -36,12 +36,14 @@ CFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', '', ' -DSAFEC
 LDFLAGS=" -lc -lbsd  -lpthread -lxraudio -lxr_mq -lxr-timer -lxrpSMEngine -lanl"
 LDFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' `pkg-config --libs libsafec`', '', d)}"
 
+export STAGING_BINDIR_NATIVE
+
 # Set to "1" in recipe append to enable/disable HTTP or WS support
 ENABLE_HTTP_SUPPORT    ?= "1"
 ENABLE_WS_SUPPORT      ?= "1"
 ENABLE_SDT_SUPPORT     ?= "0"
 
-DEPENDS_append      = "${@ ' curl'               if (d.getVar('ENABLE_HTTP_SUPPORT', expand=False) == "1") else ''}"
+DEPENDS_append      = "${@ ' curl gperf-native'  if (d.getVar('ENABLE_HTTP_SUPPORT', expand=False) == "1") else ''}"
 EXTRA_OECONF_append = "${@ ' --enable-xrsr_http' if (d.getVar('ENABLE_HTTP_SUPPORT', expand=False) == "1") else ''}"
 
 DEPENDS_append      = "${@ ' nopoll'             if (d.getVar('ENABLE_WS_SUPPORT',   expand=False) == "1") else ''}"
