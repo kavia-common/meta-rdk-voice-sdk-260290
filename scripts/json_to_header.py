@@ -130,7 +130,7 @@ def json_to_header_body(json_in, fh, prefix="", level=0, max_level=0, valid_keys
          index = 0
          for value in json_in[key]:
             if isinstance(value, str):
-               str_value = '#define JSON_ARRAY_VAL_STR_{}{}'.format(prefix, value.upper())
+               str_value = '#define JSON_ARRAY_VAL_STR_{}{}_{}'.format(prefix, key.upper(), index)
                fh.write('{: <82} \"{}\"\n'.format(str_value, value))
             elif isinstance(value, bool):
                str_value = '#define JSON_ARRAY_VAL_BOOL_{}{}_{}'.format(prefix, key.upper(), index)
