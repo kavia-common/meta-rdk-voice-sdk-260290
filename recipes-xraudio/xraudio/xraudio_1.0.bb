@@ -24,6 +24,7 @@ XRAUDIO_PPR_COMPONENT ?= ""
 XRAUDIO_DECODE_ADPCM  ?= "1"
 XRAUDIO_DECODE_OPUS   ?= "1"
 XRAUDIO_RESOURCE_MGMT ?= "1"
+XRAUDIO_USE_CURTAIL   ?= "0"
 
 DEPENDS = "xraudioh xr-mq xr-timestamp xr-timer rdkversion libbsd ${XRAUDIO_KWD_COMPONENT} ${XRAUDIO_EOS_COMPONENT} ${XRAUDIO_DGA_COMPONENT} ${XRAUDIO_SDF_COMPONENT} ${XRAUDIO_OVC_COMPONENT} ${XRAUDIO_PPR_COMPONENT}"
 
@@ -65,6 +66,7 @@ LDFLAGS_append = " ${@'-lxraudio-opus'  if (d.getVar('XRAUDIO_DECODE_OPUS',   ex
 LDFLAGS_append = " ${@'-lrt'            if (d.getVar('XRAUDIO_RESOURCE_MGMT', expand=False) == '1') else ''}"
 
 EXTRA_OECONF_append = "${@' --enable-resourcemgmt' if (d.getVar('XRAUDIO_RESOURCE_MGMT', expand=False) == '1') else ''}"
+EXTRA_OECONF_append = "${@' --enable-curtail' if (d.getVar('XRAUDIO_USE_CURTAIL', expand=False) == '1') else ''}"
 EXTRA_OECONF_append = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_mic_tap', ' --enable-mic_tap', '', d)}"
 
 XRAUDIO_CONFIG_HAL     = "${PKG_CONFIG_SYSROOT_DIR}/usr/include/xraudio_hal_config.json"
