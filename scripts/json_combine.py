@@ -44,52 +44,54 @@ def main():
    # Parse input json
    json_out = json_load(args.input)
    
-   for arg_sub in args.sub: # Subtract json objects
-      if ':' in arg_sub:
-         (file_sub, loc_sub) = arg_sub.split(':', 1)
-      else:
-         file_sub = arg_sub
-         loc_sub  = None
-      
-      if not os.path.isfile(file_sub):
-         print("Subtract <{}> - FILE NOT FOUND".format(file_sub))
-      else:
-         print("Sub object from {} in {}".format(file_sub, loc_sub))
-         json_sub = json_load(file_sub)
-         if loc_sub is None:
-            json_out = json_prune(json_out, json_sub)
+   if args.sub:
+      for arg_sub in args.sub: # Subtract json objects
+         if ':' in arg_sub:
+            (file_sub, loc_sub) = arg_sub.split(':', 1)
          else:
-            json_out[loc_sub] = json_prune(json_out[loc_sub], json_sub)
-   
-   for arg_add in args.add: # Add json objects
-      if ':' in arg_add:
-         (file_add, loc_add) = arg_add.split(':', 1)
-      else:
-         file_add = arg_add
-         loc_add  = None
-      print("Add <{}>".format(file_add))
-      if not os.path.isfile(file_add):
-         print("Add <{}> - FILE NOT FOUND".format(file_add))
-      else:
-         print("Add object from {} in {}".format(file_add, loc_add))
-         json_add = json_load(file_add)
-         if loc_add is None:
-            json_out = json_merge(json_out, json_add)
+            file_sub = arg_sub
+            loc_sub  = None
+         
+         if not os.path.isfile(file_sub):
+            print("Subtract <{}> - FILE NOT FOUND".format(file_sub))
          else:
-            if ',' not in loc_add:
-               if loc_add in json_out:
-                  json_out[loc_add] = json_merge(json_out[loc_add], json_add)
-               else:
-                  json_out[loc_add] = json_add
+            print("Sub object from {} in {}".format(file_sub, loc_sub))
+            json_sub = json_load(file_sub)
+            if loc_sub is None:
+               json_out = json_prune(json_out, json_sub)
             else:
-               obj_names = loc_add.split(',')
-               obj_name_qty = len(obj_names)
-               if obj_name_qty == 2:
-                  json_out[obj_names[0]][obj_names[1]] = json_merge(json_out[obj_names[0]][obj_names[1]], json_add)
-               elif obj_name_qty == 3:
-                  json_out[obj_names[0]][obj_names[1]][obj_names[2]] = json_merge(json_out[obj_names[0]][obj_names[1]][obj_names[1]], json_add)
+               json_out[loc_sub] = json_prune(json_out[loc_sub], json_sub)
+   
+   if args.add:
+      for arg_add in args.add: # Add json objects
+         if ':' in arg_add:
+            (file_add, loc_add) = arg_add.split(':', 1)
+         else:
+            file_add = arg_add
+            loc_add  = None
+         print("Add <{}>".format(file_add))
+         if not os.path.isfile(file_add):
+            print("Add <{}> - FILE NOT FOUND".format(file_add))
+         else:
+            print("Add object from {} in {}".format(file_add, loc_add))
+            json_add = json_load(file_add)
+            if loc_add is None:
+               json_out = json_merge(json_out, json_add)
+            else:
+               if ',' not in loc_add:
+                  if loc_add in json_out:
+                     json_out[loc_add] = json_merge(json_out[loc_add], json_add)
+                  else:
+                     json_out[loc_add] = json_add
                else:
-                  raise TypeError('Too many object levels specified <{}>'.format(len(obj_names)))
+                  obj_names = loc_add.split(',')
+                  obj_name_qty = len(obj_names)
+                  if obj_name_qty == 2:
+                     json_out[obj_names[0]][obj_names[1]] = json_merge(json_out[obj_names[0]][obj_names[1]], json_add)
+                  elif obj_name_qty == 3:
+                     json_out[obj_names[0]][obj_names[1]][obj_names[2]] = json_merge(json_out[obj_names[0]][obj_names[1]][obj_names[1]], json_add)
+                  else:
+                     raise TypeError('Too many object levels specified <{}>'.format(len(obj_names)))
    
    print("Write output to <{}>".format(args.output))
    json_dump(args.output, json_out)
