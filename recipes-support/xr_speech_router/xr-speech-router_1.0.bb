@@ -60,7 +60,7 @@ XRSR_CONFIG_OEM_SUB = "${S}/../xrsr_config_oem.sub.json"
 
 EXTRA_OECONF_append = " GIT_BRANCH=${CMF_GIT_BRANCH} XRSR_CONFIG_JSON_XRAUDIO=${XRSR_CONFIG_XRAUDIO} XRSR_CONFIG_JSON_SUB=${XRSR_CONFIG_OEM_SUB} XRSR_CONFIG_JSON_ADD=${XRSR_CONFIG_OEM_ADD}"
 
-addtask clean_oem_config before do_configure
+addtask clean_oem_config after do_unpack before do_configure
 
 do_clean_oem_config() { 
     rm -f ${XRSR_CONFIG_OEM_ADD} ${XRSR_CONFIG_OEM_SUB}
