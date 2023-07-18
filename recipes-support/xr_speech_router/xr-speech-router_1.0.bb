@@ -39,7 +39,7 @@ LDFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' `pkg-confi
 export STAGING_BINDIR_NATIVE
 
 # Set to "1" in recipe append to enable/disable HTTP or WS support
-ENABLE_HTTP_SUPPORT    ?= "1"
+ENABLE_HTTP_SUPPORT    ?= "0"
 ENABLE_WS_SUPPORT      ?= "1"
 ENABLE_SDT_SUPPORT     ?= "0"
 
